@@ -52,5 +52,26 @@
             }
         }
     </script>
+    <script>
+function add(value) {
+    document.getElementById("screen").value += value;
+}
+
+function clearScreen() {
+    document.getElementById("screen").value = "";
+}
+
+function calculate() {
+    let screen = document.getElementById("screen");
+    try {
+        screen.value = Function("return (" + screen.value + ")")();
+    } catch {
+        screen.value = "Error";
+    }
+}
+</script>
+    <button onclick="clearScreen()">C</button>
+<button onclick="calculate()">=</button>
+    
 </body>
 </html>
